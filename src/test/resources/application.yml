@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:acompanhaai;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-secret-key-with-32-characters-min
+    expiration-minutes: 15
+    refresh-days: 30
+  open-food-facts:
+    base-url: https://world.openfoodfacts.org
+    user-agent: acompanhaAi-test
+  cadastro-produto:
+    base-url: https://cadastroproduto.com.br
+    user-agent: acompanhaAi-test
