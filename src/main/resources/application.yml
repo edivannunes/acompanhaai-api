@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: acompanha-ai
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:h2:file:./data/acompanhaai;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${PORT:8080}
+  tomcat:
+    max-http-form-post-size: 64KB
+    max-swallow-size: 64KB
+
+logging:
+  level:
+    org.springframework.security: warn
+    org.springframework.web: warn
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:dev-only-secret-change-before-any-deploy-32}
+    expiration-minutes: ${APP_JWT_EXPIRATION_MINUTES:15}
+    refresh-days: ${APP_JWT_REFRESH_DAYS:30}
+  open-food-facts:
+    base-url: https://world.openfoodfacts.org
+    user-agent: acompanhaAi/0.1 (portfolio; +https://github.com/acompanhaai)
+  cadastro-produto:
+    base-url: https://cadastroproduto.com.br
+    user-agent: acompanhaAi/0.1 (portfolio; +https://github.com/acompanhaai)

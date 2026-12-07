@@ -1,0 +1,6 @@
+target/
+data/
+pgdata/
+.idea/
+*.iml
+*.log
